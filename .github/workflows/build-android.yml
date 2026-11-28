@@ -21,6 +21,9 @@ jobs:
           unzip -q /tmp/templates.tpz -d /tmp/templates
           cp /tmp/templates/templates/android_debug.apk ~/.local/share/godot/export_templates/4.4.1.stable/
           cp /tmp/templates/templates/android_release.apk ~/.local/share/godot/export_templates/4.4.1.stable/
+          cp /tmp/templates/templates/android_source.zip ~/.local/share/godot/export_templates/4.4.1.stable/
+          mkdir -p ~/.config/godot
+          echo -e '[application]\n\n[editor]\nandroid/java_sdk_path="/usr/lib/jvm/java-17-openjdk-amd64"\nandroid/android_sdk_path="/opt/android-sdk"' > ~/.config/godot/editor_settings-4.tres
           keytool -genkey -v -keystore debug.keystore -alias androiddebugkey -storepass android -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
       - name: Export Android
         run: |
