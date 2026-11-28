@@ -8,20 +8,16 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.4.1
     steps:
       - uses: actions/checkout@v4
-      - name: Build APK
-        uses: chickensoft-games/setup-godot@v1
-        with:
-          version: 4.4.1
-          use-dotnet: false
-          include-templates: true
       - name: Import
         run: godot --headless --import
       - name: Export Android
         run: |
           mkdir -p build
-          godot --headless --export-release "Android" build/RoyalArena.apk
+          godot --headless --export-debug "Android" build/RoyalArena.apk
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
