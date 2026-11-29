@@ -28,6 +28,10 @@ jobs:
       - name: Export Android
         run: |
           mkdir -p build
+          export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which java))))
+          mkdir -p $HOME/.config/godot
+          printf '[application]\nconfig/name="Godot Editor"\n\n[editor]\nandroid/java_sdk_path="%s"\nandroid/android_sdk_path="/opt/android-sdk"\n' "$JAVA_HOME" > $HOME/.config/godot/editor_settings-4.tres
+          cat $HOME/.config/godot/editor_settings-4.tres
           godot --headless --export-debug "Android" build/RoyalArena.apk
       - name: Upload APK
         uses: actions/upload-artifact@v4
