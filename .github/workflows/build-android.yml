@@ -23,14 +23,14 @@ jobs:
           cp /tmp/templates/templates/android_release.apk ~/.local/share/godot/export_templates/4.4.1.stable/
           cp /tmp/templates/templates/android_source.zip ~/.local/share/godot/export_templates/4.4.1.stable/
           mkdir -p ~/.config/godot
-          echo -e '[application]\n\n[editor]\nandroid/java_sdk_path="/usr/lib/jvm/java-17-openjdk-amd64"\nandroid/android_sdk_path="/opt/android-sdk"' > ~/.config/godot/editor_settings-4.tres
+          echo -e '[application]\n\n[editor]\nandroid/java_sdk_path="/usr/lib/jvm/java-17-openjdk-amd64"\nandroid/android_sdk_path="$ANDROID_SDK_ROOT"' > ~/.config/godot/editor_settings-4.tres
           keytool -genkey -v -keystore debug.keystore -alias androiddebugkey -storepass android -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
       - name: Export Android
         run: |
           mkdir -p build
           export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which java))))
           mkdir -p $HOME/.config/godot
-          printf '; Engine configuration file.\nconfig_version=5\n\n[application]\nconfig/name="Godot Editor"\nexport/android/java_sdk_path="%s"\nexport/android/android_sdk_path="/opt/android-sdk"\n' "$JAVA_HOME" > $HOME/.config/godot/editor_settings-4.tres
+          printf '; Engine configuration file.\nconfig_version=5\n\n[application]\nconfig/name="Godot Editor"\nexport/android/java_sdk_path="%s"\nexport/android/android_sdk_path="$ANDROID_SDK_ROOT"\n' "$JAVA_HOME" > $HOME/.config/godot/editor_settings-4.tres
           ls $JAVA_HOME/bin/javac || (apt-get update && apt-get install -y openjdk-17-jdk)
           export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which javac))))
           SDKMGR=$(find "$ANDROID_SDK_ROOT" "$ANDROID_HOME" /usr/lib/android-sdk /opt/android-sdk -name sdkmanager -type f 2>/dev/null | head -n 1)
